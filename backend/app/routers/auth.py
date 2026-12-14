@@ -1,9 +1,11 @@
 # Router de autenticação - endpoints de login e gestão de usuários
 
+from datetime import timedelta
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from datetime import timedelta
-from app.models.schemas import Token, User, LoginRequest
+
+from app.models.schemas import Token, User
 from app.services import auth
 
 router = APIRouter(prefix="/auth", tags=["Autenticação"])

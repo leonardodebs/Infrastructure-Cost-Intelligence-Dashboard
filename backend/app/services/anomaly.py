@@ -1,6 +1,5 @@
-from datetime import datetime, timedelta
-from typing import List, Dict, Any
 import logging
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -9,7 +8,7 @@ class AnomalyDetectionService:
         self.cost_service = cost_service
         self.threshold_percentage = 20.0
     
-    def detect_anomalies(self, days: int = 30) -> List[Dict[str, Any]]:
+    def detect_anomalies(self, days: int = 30) -> list[dict[str, Any]]:
         cost_data = self.cost_service.get_daily_cost_trend(days)
         daily_costs = cost_data.get("daily_costs", [])
         
@@ -46,7 +45,7 @@ class AnomalyDetectionService:
         
         return anomalies
     
-    def get_rolling_average(self, daily_costs: List[Dict], window: int = 7) -> List[Dict[str, Any]]:
+    def get_rolling_average(self, daily_costs: list[dict], window: int = 7) -> list[dict[str, Any]]:
         if len(daily_costs) < window:
             return []
         

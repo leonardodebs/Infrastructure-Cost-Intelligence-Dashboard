@@ -1,10 +1,11 @@
 # API FastAPI para análise de custos AWS
 # Endpoints: autenticação, custos, anomalias, conformidade de tags
 
+import logging
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from contextlib import asynccontextmanager
-import logging
 
 from app.database import init_db
 from app.routers import auth, costs

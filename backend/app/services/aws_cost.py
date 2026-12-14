@@ -1,12 +1,13 @@
 # Serviço de consulta de custos AWS via Cost Explorer API
 # Suporta modo mock para desenvolvimento sem credenciais
 
+import logging
 import os
 from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Any
+
 import boto3
 from botocore.exceptions import ClientError
-import logging
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -34,9 +35,9 @@ class AWSCostService:
             )
     
     # Gera dados simulados para desenvolvimentolocal sem credenciais AWS
-    def _get_mock_data(self) -> Dict[str, Any]:
-        from datetime import datetime, timedelta
+    def _get_mock_data(self) -> dict[str, Any]:
         import random
+        from datetime import datetime, timedelta
         
         services = ["EC2", "RDS", "S3", "Lambda", "Data Transfer"]
         today = datetime.utcnow()
@@ -70,7 +71,7 @@ class AWSCostService:
         }
     
     # Consulta custos eusage da AWS para um período específico
-    def get_cost_and_usage(self, start_date: str, end_date: str, granularity: str = "DAILY") -> Dict[str, Any]:
+    def get_cost_and_usage(self, start_date: str, end_date: str, granularity: str = "DAILY") -> dict[str, Any]:
         # Em modo mock, retorna dados simulados
         if self.mock_mode:
             return self._get_mock_data()
@@ -106,7 +107,7 @@ class AWSCostService:
             # Extrai lista única de serviços
             services = []
             for dc in daily_costs:
-                for svc in dc["costs"].keys():
+                for svc in dc["costs"]:
                     if svc not in services:
                         services.append(svc)
             
@@ -121,7 +122,7 @@ class AWSCostService:
             return self._get_mock_data()
     
     # Retorna gastos agregados por serviço AWS
-    def get_spend_by_service(self, start_date: str, end_date: str) -> List[Dict[str, Any]]:
+    def get_spend_by_service(self, start_date: str, end_date: str) -> list[dict[str, Any]]:
         if self.mock_mode:
             mock = self._get_mock_data()
             result = []
@@ -156,7 +157,7 @@ class AWSCostService:
             return []
     
     # Retorna tendência de custos diários dos últimos N dias
-    def get_daily_cost_trend(self, days: int = 30) -> Dict[str, Any]:
+    def get_daily_cost_trend(self, days: int = 30) -> dict[str, Any]:
         end_date = datetime.utcnow()
         start_date = end_date - timedelta(days=days)
         
@@ -167,7 +168,7 @@ class AWSCostService:
         )
     
     # Retorna os N recursos mais caros
-    def get_top_resources(self, limit: int = 5) -> List[Dict[str, Any]]:
+    def get_top_resources(self, limit: int = 5) -> list[dict[str, Any]]:
         if self.mock_mode:
             resources = [
                 {"resource_id": "i-0abc123def456789a", "service": "EC2", "cost": 245.50},

@@ -1,9 +1,9 @@
-import os
-import boto3
-from typing import List, Dict, Any
-from datetime import datetime
-from botocore.exceptions import ClientError
 import logging
+import os
+from typing import Any
+
+import boto3
+from botocore.exceptions import ClientError
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +32,7 @@ class TagComplianceService:
                 region_name=self.aws_region
             )
     
-    def _get_mock_data(self) -> List[Dict[str, Any]]:
+    def _get_mock_data(self) -> list[dict[str, Any]]:
         return [
             {
                 "resource_id": "i-0abc123def456789a",
@@ -64,7 +64,7 @@ class TagComplianceService:
             }
         ]
     
-    def scan_tag_compliance(self) -> List[Dict[str, Any]]:
+    def scan_tag_compliance(self) -> list[dict[str, Any]]:
         if self.mock_mode:
             return self._get_mock_data()
         
@@ -117,7 +117,7 @@ class TagComplianceService:
         except Exception:
             return "Unknown"
     
-    def get_compliance_summary(self) -> Dict[str, Any]:
+    def get_compliance_summary(self) -> dict[str, Any]:
         resources = self.scan_tag_compliance()
         
         total_resources = len(resources)

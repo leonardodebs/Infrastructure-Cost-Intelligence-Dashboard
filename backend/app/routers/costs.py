@@ -1,10 +1,11 @@
 # Router de custos AWS - endpoints para análise de custos e orçamento
 # Requer autenticação JWT em todos os endpoints
 
-from fastapi import APIRouter, Depends, HTTPException
-from datetime import datetime, timedelta
-from typing import List, Dict, Any, Optional
 from calendar import monthrange
+from datetime import datetime
+
+from fastapi import APIRouter, Depends
+
 from app.routers.auth import get_current_user
 
 router = APIRouter(prefix="/costs", tags=["Custos"])
@@ -57,8 +58,8 @@ async def get_daily_trend(
 # Custos detalhados por serviço AWS
 @router.get("/by-service")
 async def get_costs_by_service(
-    start_date: Optional[str] = None,
-    end_date: Optional[str] = None,
+    start_date: str | None = None,
+    end_date: str | None = None,
     current_user: dict = Depends(get_current_user)
 ):
     from app.services.aws_cost import aws_cost_service
@@ -141,10 +142,12 @@ async def get_tag_compliance(current_user: dict = Depends(get_current_user)):
 # Exporta custos em formato CSV
 @router.get("/export-csv")
 async def export_csv(current_user: dict = Depends(get_current_user)):
-    from app.services.aws_cost import aws_cost_service
     import csv
     import io
+
     from fastapi.responses import StreamingResponse
+
+    from app.services.aws_cost import aws_cost_service
     
     today = datetime.utcnow()
     start_of_month = today.replace(day=1)
